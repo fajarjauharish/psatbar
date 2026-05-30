@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Bahasa Arab Kelas 5 - SDN PLOSOBUDEN</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root{
+  --primary:#1565C0;--primary-light:#1976D2;--primary-dark:#0D47A1;
+  --secondary:#0288D1;--accent:#FFB300;--accent2:#43A047;--accent3:#7B1FA2;
+  --bg:#F0F4FF;--card:#ffffff;--text:#1a2340;--text-secondary:#5a6a8a;
+  --border:#d0daf0;--shadow:0 8px 32px rgba(21,101,192,0.10);
+  --shadow-card:0 4px 24px rgba(21,101,192,0.13);
+  --answered:#43A047;--unanswered:#e0e6f5;--flagged:#FFB300;
+  --radius:18px;--radius-sm:10px;--transition:all 0.28s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --primary:#5b8dee;--primary-light:#7ca7f5;--primary-dark:#1a3a7c;
+  --secondary:#38bdf8;--bg:#0f172a;--card:#1e293b;
+  --text:#e8f0fe;--text-secondary:#94a3b8;--border:#2d3e5e;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);--shadow-card:0 4px 24px rgba(0,0,0,0.35);
+  --unanswered:#263045;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:var(--transition);overflow-x:hidden;}
+.arabic{font-family:'Amiri',serif;direction:rtl;text-align:right;}
+.arabic-lg{font-family:'Amiri',serif;direction:rtl;font-size:1.35rem;line-height:2;}
+button,input{font-family:'Nunito',sans-serif;cursor:pointer;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes loadProgress{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes arabicFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ===== LOADING ===== */
+#loadingScreen{align-items:center;justify-content:center;background:linear-gradient(135deg,#0D47A1 0%,#1565C0 50%,#0288D1 100%);flex-direction:column;gap:20px;}
+.loader-logo{width:90px;height:90px;border-radius:50%;background:white;padding:8px;box-shadow:0 0 40px rgba(255,255,255,0.3);animation:pulse 1.5s infinite;}
+.loader-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.loader-arabic{font-family:'Amiri',serif;font-size:2rem;color:rgba(255,255,255,0.9);direction:rtl;animation:arabicFloat 2s infinite;}
+.loader-title{color:white;font-size:1.1rem;font-weight:800;text-align:center;}
+.loader-sub{color:rgba(255,255,255,0.75);font-size:0.88rem;text-align:center;}
+.loader-bar-wrap{width:240px;height:8px;background:rgba(255,255,255,0.2);border-radius:99px;overflow:hidden;}
+.loader-bar{height:100%;background:var(--accent);border-radius:99px;animation:loadProgress 2s ease forwards;}
+
+/* ===== LOGIN ===== */
+#loginScreen{align-items:center;justify-content:center;background:linear-gradient(135deg,#0D47A1 0%,#1565C0 40%,#0288D1 100%);position:relative;overflow:hidden;}
+#loginScreen::before{content:'بسم الله';position:absolute;font-family:'Amiri',serif;font-size:5rem;color:rgba(255,255,255,0.05);top:10%;right:5%;direction:rtl;}
+#loginScreen::after{content:'مرحبا';position:absolute;font-family:'Amiri',serif;font-size:4rem;color:rgba(255,255,255,0.04);bottom:15%;left:8%;direction:rtl;}
+.login-card{background:white;border-radius:28px;padding:36px 32px;width:100%;max-width:430px;box-shadow:0 24px 64px rgba(0,0,0,0.22);position:relative;z-index:1;animation:slideUp 0.5s ease;}
+.login-header{text-align:center;margin-bottom:22px;}
+.login-logo{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:block;object-fit:cover;border:3px solid var(--primary);}
+.login-school{font-size:1rem;font-weight:800;color:#0D47A1;}
+.login-mapel-ar{font-family:'Amiri',serif;font-size:1.3rem;color:var(--primary);direction:rtl;margin-top:4px;}
+.login-mapel{font-size:0.8rem;color:#5a6a8a;margin-top:2px;}
+.login-title{font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:20px;text-align:center;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-weight:700;font-size:0.9rem;color:#334155;margin-bottom:7px;}
+.input-wrap{position:relative;}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.1rem;}
+.form-group input{width:100%;padding:12px 14px 12px 42px;border:2px solid #e2e8f0;border-radius:12px;font-size:1rem;color:#1e293b;transition:var(--transition);outline:none;}
+.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,0.12);}
+.show-pass{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1rem;color:#94a3b8;}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:white;border:none;border-radius:12px;font-size:1.05rem;font-weight:800;transition:var(--transition);box-shadow:0 4px 15px rgba(21,101,192,0.3);margin-top:4px;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(21,101,192,0.4);}
+.login-dev{text-align:center;font-size:0.75rem;color:#94a3b8;margin-top:14px;}
+.login-dev strong{color:var(--primary);}
+.notif{padding:10px 14px;border-radius:10px;font-size:0.88rem;font-weight:700;margin-bottom:12px;display:none;animation:slideDown 0.3s ease;}
+.notif.error{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;display:block;}
+.notif.success{background:#dcfce7;color:#16a34a;border:1px solid #86efac;display:block;}
+
+/* ===== PETUNJUK ===== */
+#petunjukScreen{align-items:center;justify-content:center;background:var(--bg);padding:20px;}
+.petunjuk-card{background:var(--card);border-radius:var(--radius);padding:32px 28px;max-width:640px;width:100%;box-shadow:var(--shadow-card);animation:slideUp 0.4s ease;}
+.petunjuk-header{text-align:center;margin-bottom:22px;}
+.petunjuk-arabic{font-family:'Amiri',serif;font-size:1.6rem;color:var(--primary);direction:rtl;margin-bottom:4px;}
+.petunjuk-header h2{font-size:1.25rem;font-weight:800;color:var(--primary);}
+.petunjuk-list{list-style:none;margin-bottom:20px;}
+.petunjuk-list li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:0.92rem;line-height:1.5;}
+.petunjuk-list li:last-child{border:none;}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:600;}
+.legend-dot{width:16px;height:16px;border-radius:50%;}
+.btn-start{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:white;border:none;border-radius:14px;font-size:1.05rem;font-weight:800;transition:var(--transition);box-shadow:0 4px 18px rgba(21,101,192,0.3);}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(21,101,192,0.4);}
+
+/* ===== UJIAN ===== */
+#ujianScreen{background:var(--bg);}
+.ujian-header{background:linear-gradient(135deg,#0D47A1 0%,#1565C0 60%,#0288D1 100%);color:white;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.18);}
+.header-left{display:flex;align-items:center;gap:10px;}
+.header-logo{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,0.5);object-fit:cover;}
+.header-info h3{font-size:0.82rem;font-weight:800;}
+.header-info p{font-size:0.7rem;opacity:0.8;font-family:'Amiri',serif;}
+.timer-box{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:12px;padding:5px 14px;font-size:1.2rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px;color:white;}
+.timer-box.warning{background:rgba(255,100,0,0.4);border-color:#ff6400;animation:blink 1s infinite;}
+.clock-box{font-size:0.72rem;opacity:0.8;letter-spacing:1px;text-align:center;margin-top:2px;}
+.user-badge{background:rgba(255,255,255,0.15);border-radius:10px;padding:4px 10px;font-size:0.8rem;font-weight:700;}
+.btn-icon{background:rgba(255,255,255,0.15);border:none;border-radius:8px;color:white;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:var(--transition);}
+.btn-icon:hover{background:rgba(255,255,255,0.28);}
+.progress-area{position:relative;padding-bottom:16px;}
+.progress-wrap{background:var(--border);height:6px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width 0.4s ease;}
+.progress-label{position:absolute;right:8px;top:7px;font-size:0.7rem;color:var(--text-secondary);font-weight:700;}
+.motivasi-bar{background:linear-gradient(135deg,#f0f9ff,#e8f4fd);border-bottom:1px solid var(--border);padding:6px 20px;font-size:0.82rem;font-weight:700;text-align:center;transition:opacity 0.4s;}
+.motivasi-bar .ar{font-family:'Amiri',serif;font-size:1rem;color:var(--accent3);direction:rtl;}
+.motivasi-bar .id{color:var(--primary);font-size:0.8rem;}
+[data-theme="dark"] .motivasi-bar{background:#162035;}
+.ujian-body{display:flex;flex:1;max-width:1200px;margin:0 auto;width:100%;}
+.soal-panel{flex:1;padding:20px 18px;min-width:0;}
+.soal-card{background:var(--card);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow-card);border:1px solid var(--border);animation:fadeIn 0.3s ease;}
+.soal-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:0.72rem;font-weight:800;letter-spacing:0.5px;margin-bottom:12px;}
+.badge-lots{background:#e8f5e9;color:#2e7d32;}
+.badge-mots{background:#e3f2fd;color:#1565C0;}
+.badge-hots{background:#fce4ec;color:#c62828;}
+.badge-tema{background:#f3e5f5;color:#6a1b9a;margin-left:6px;}
+.soal-num{font-size:0.83rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;}
+
+/* Teks soal campuran Arab-Indo */
+.soal-text{font-size:1rem;font-weight:600;line-height:1.7;color:var(--text);margin-bottom:16px;}
+.soal-text .ar-block{font-family:'Amiri',serif;direction:rtl;font-size:1.3rem;background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border-right:4px solid var(--primary);border-radius:0 12px 12px 0;padding:12px 16px 12px 12px;margin:10px 0;display:block;line-height:2;}
+.soal-text .ar-inline{font-family:'Amiri',serif;font-size:1.15rem;font-weight:700;color:var(--primary-dark);direction:rtl;display:inline;}
+.soal-img{width:100%;max-width:340px;border-radius:14px;margin:0 auto 16px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.12);border:2px solid var(--border);}
+.opsi-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.opsi-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:var(--transition);background:var(--bg);font-size:0.95rem;font-weight:600;line-height:1.5;}
+.opsi-item:hover{border-color:var(--primary-light);background:#e8f0fe;transform:translateX(3px);}
+[data-theme="dark"] .opsi-item:hover{background:#1e3a5f;}
+.opsi-item.selected{border-color:var(--primary);background:#e3f0ff;color:#0D47A1;}
+[data-theme="dark"] .opsi-item.selected{background:#1a3560;color:#90c8ff;}
+.opsi-label{min-width:28px;height:28px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0;transition:var(--transition);}
+.opsi-item.selected .opsi-label{background:var(--primary);color:white;}
+.opsi-text-ar{font-family:'Amiri',serif;font-size:1.2rem;direction:rtl;margin-right:4px;}
+.nav-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.btn-nav{padding:10px 18px;border-radius:12px;border:2px solid transparent;font-size:0.88rem;font-weight:800;transition:var(--transition);display:flex;align-items:center;gap:6px;}
+.btn-prev{background:var(--bg);border-color:var(--border);color:var(--text);}
+.btn-prev:hover{border-color:var(--primary);color:var(--primary);}
+.btn-next{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:white;flex:1;justify-content:center;box-shadow:0 3px 12px rgba(21,101,192,0.25);}
+.btn-next:hover{transform:translateY(-1px);}
+.btn-ragu{background:#fff8e1;border-color:#FFB300;color:#e65100;flex:1;justify-content:center;}
+.btn-ragu.active{background:#FFB300;color:white;border-color:#e65100;}
+.btn-selesai{background:linear-gradient(135deg,#d32f2f 0%,#f44336 100%);color:white;padding:10px 20px;border-radius:12px;border:none;font-size:0.88rem;font-weight:800;transition:var(--transition);display:flex;align-items:center;gap:6px;box-shadow:0 3px 12px rgba(211,47,47,0.3);margin-top:12px;margin-left:auto;}
+.btn-selesai:hover{transform:translateY(-1px);}
+
+/* NAV PANEL */
+.nav-panel{width:220px;padding:18px 14px;background:var(--card);border-left:1px solid var(--border);position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;}
+.nav-panel-title{font-size:0.8rem;font-weight:800;color:var(--text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:16px;}
+.nav-num{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;cursor:pointer;background:var(--unanswered);color:var(--text-secondary);border:2px solid transparent;transition:var(--transition);}
+.nav-num:hover{border-color:var(--primary);color:var(--primary);}
+.nav-num.answered{background:var(--answered);color:white;}
+.nav-num.flagged{background:var(--flagged);color:white;}
+.nav-num.current{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,0.2);}
+.nav-legend-item{display:flex;align-items:center;gap:7px;font-size:0.76rem;font-weight:600;color:var(--text-secondary);margin-bottom:5px;}
+.nav-legend-dot{width:14px;height:14px;border-radius:4px;flex-shrink:0;}
+.nav-counts{margin-top:12px;font-size:0.76rem;color:var(--text-secondary);font-weight:700;line-height:1.9;}
+
+/* HASIL */
+#hasilScreen{background:var(--bg);align-items:flex-start;}
+.hasil-container{max-width:900px;margin:0 auto;padding:28px 18px;width:100%;}
+.hasil-header{background:linear-gradient(135deg,#0D47A1 0%,#1565C0 60%,#0288D1 100%);color:white;border-radius:var(--radius);padding:28px;text-align:center;margin-bottom:22px;position:relative;overflow:hidden;}
+.hasil-header::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.06);top:-100px;right:-100px;}
+.hasil-arabic-title{font-family:'Amiri',serif;font-size:1.4rem;direction:rtl;opacity:0.9;margin-bottom:6px;}
+.hasil-logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.5);margin-bottom:8px;}
+.hasil-school{font-size:0.82rem;opacity:0.85;}
+.hasil-nama{font-size:1.4rem;font-weight:900;margin:8px 0 4px;}
+.hasil-mapel{font-size:0.88rem;opacity:0.8;}
+.score-circle{width:125px;height:125px;border-radius:50%;background:rgba(255,255,255,0.15);border:6px solid rgba(255,255,255,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:18px auto 10px;box-shadow:0 0 40px rgba(255,255,255,0.15);}
+.score-num{font-size:2.3rem;font-weight:900;line-height:1;}
+.score-label{font-size:0.72rem;opacity:0.8;font-weight:700;}
+.badge-predikat{display:inline-block;padding:6px 20px;border-radius:99px;font-size:1rem;font-weight:900;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);margin-top:8px;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+.stat-card{background:var(--card);border-radius:var(--radius-sm);padding:18px;text-align:center;box-shadow:var(--shadow-card);border:1px solid var(--border);}
+.stat-icon{font-size:1.5rem;}
+.stat-val{font-size:1.4rem;font-weight:900;margin:5px 0 4px;}
+.stat-label{font-size:0.78rem;font-weight:700;color:var(--text-secondary);}
+.chart-wrap{background:var(--card);border-radius:var(--radius-sm);padding:20px;box-shadow:var(--shadow-card);border:1px solid var(--border);margin-bottom:22px;}
+.chart-title{font-size:0.88rem;font-weight:800;color:var(--text-secondary);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;}
+.chart-bars{display:flex;align-items:flex-end;gap:10px;height:110px;}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;}
+.chart-bar{width:100%;border-radius:6px 6px 0 0;min-height:4px;}
+.chart-bl{font-size:0.7rem;font-weight:700;color:var(--text-secondary);text-align:center;}
+.motivasi-hasil{background:linear-gradient(135deg,#e8f4fd,#f0f9ff);border-radius:var(--radius-sm);padding:16px 20px;font-size:0.92rem;font-weight:700;color:#0D47A1;border:1px solid #b3d9f7;margin-bottom:22px;text-align:center;}
+.motivasi-hasil .ar{font-family:'Amiri',serif;font-size:1.2rem;display:block;direction:rtl;margin-bottom:6px;}
+[data-theme="dark"] .motivasi-hasil{background:#162035;border-color:#2d4a6e;color:#90c8ff;}
+.hasil-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;}
+.btn-action{padding:12px 20px;border-radius:12px;font-size:0.88rem;font-weight:800;border:2px solid transparent;transition:var(--transition);display:flex;align-items:center;gap:8px;}
+.btn-print{background:var(--primary);color:white;box-shadow:0 3px 12px rgba(21,101,192,0.25);}
+.btn-print:hover{background:#0D47A1;}
+.btn-ulang{background:var(--bg);color:var(--primary);border-color:var(--primary);}
+.btn-ulang:hover{background:#e3f0ff;}
+.ranking-section{background:var(--card);border-radius:var(--radius-sm);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow-card);margin-bottom:22px;}
+.ranking-title{font-size:0.88rem;font-weight:800;color:var(--text-secondary);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;}
+.rank-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:0.86rem;font-weight:700;margin-bottom:7px;}
+.rank-item.rank-me{background:#e3f0ff;border:2px solid var(--primary);}
+[data-theme="dark"] .rank-item.rank-me{background:#1a3560;}
+.rank-pos{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:0.76rem;font-weight:900;}
+.rank-pos.gold{background:#FFD700;color:#7a5700;}
+.rank-pos.silver{background:#C0C0C0;color:#4a4a4a;}
+.rank-pos.bronze{background:#CD7F32;color:white;}
+.rank-name{flex:1;}
+.rank-score{font-weight:900;color:var(--primary);}
+.pembahasan-section{margin-bottom:28px;}
+.pembahasan-title{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.pembahasan-item{background:var(--card);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:10px;border:1px solid var(--border);}
+.pb-num{font-size:0.78rem;font-weight:800;color:var(--text-secondary);margin-bottom:5px;}
+.pb-question{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.5;}
+.pb-answers{display:flex;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.pb-ans{padding:4px 12px;border-radius:8px;font-size:0.8rem;font-weight:700;}
+.pb-user-correct{background:#dcfce7;color:#15803d;}
+.pb-user-wrong{background:#fee2e2;color:#dc2626;}
+.pb-correct{background:#dbeafe;color:#1d4ed8;}
+.pb-explanation{background:#f8faff;border-radius:8px;padding:10px 14px;font-size:0.83rem;color:#334155;line-height:1.6;border-left:3px solid var(--primary);}
+.pb-explanation .ar{font-family:'Amiri',serif;font-size:1rem;direction:rtl;display:block;margin-bottom:4px;color:var(--primary-dark);}
+[data-theme="dark"] .pb-explanation{background:#1a2a40;color:#94a3b8;}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--card);border-radius:var(--radius);padding:30px 26px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,0.25);animation:scaleIn 0.25s ease;text-align:center;}
+.modal-icon{font-size:2.5rem;margin-bottom:10px;}
+.modal-title{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:8px;}
+.modal-text{font-size:0.9rem;color:var(--text-secondary);line-height:1.5;margin-bottom:20px;}
+.modal-btns{display:flex;gap:10px;justify-content:center;}
+.modal-btn{padding:10px 22px;border-radius:10px;font-size:0.88rem;font-weight:800;border:none;transition:var(--transition);}
+.modal-btn-yes{background:#d32f2f;color:white;}
+.modal-btn-yes:hover{background:#b71c1c;}
+.modal-btn-no{background:var(--bg);color:var(--text);border:2px solid var(--border);}
+.modal-btn-no:hover{border-color:var(--primary);color:var(--primary);}
+/* CONFETTI */
+.confetti-wrap{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.confetti-piece{position:absolute;width:10px;height:10px;top:-20px;animation:confettiFall linear forwards;border-radius:2px;}
+/* MOBILE */
+.mobile-nav-toggle{display:none;position:fixed;bottom:76px;right:14px;background:var(--primary);color:white;border:none;border-radius:50%;width:46px;height:46px;font-size:1.2rem;box-shadow:0 4px 16px rgba(21,101,192,0.35);z-index:50;align-items:center;justify-content:center;}
+.mobile-nav-drawer{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-radius:var(--radius) var(--radius) 0 0;padding:18px 14px;z-index:200;box-shadow:0 -8px 30px rgba(0,0,0,0.15);max-height:60vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.3s ease;}
+.mobile-nav-drawer.show{display:block;transform:translateY(0);}
+.mobile-nav-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.2rem;color:var(--text-secondary);cursor:pointer;}
+@media(max-width:768px){.nav-panel{display:none;}.stats-grid{grid-template-columns:repeat(2,1fr);}.petunjuk-card{padding:22px 16px;}.soal-card{padding:18px 15px;}.ujian-header{padding:9px 13px;}.login-card{padding:26px 20px;}.hasil-actions{flex-direction:column;}.mobile-nav-toggle{display:flex;}}
+@media print{.no-print{display:none!important;}body{background:white;}#hasilScreen{display:flex!important;}.hasil-header{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen" class="screen active">
+  <div class="loader-logo"><img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo"></div>
+  <div class="loader-arabic">اللغة العربية</div>
+  <div class="loader-title">SDN PLOSOBUDEN</div>
+  <div class="loader-sub">Memuat CBT Bahasa Arab Kelas 5 — 2026...</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="screen">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="login-logo">
+      <div class="login-school">SDN PLOSOBUDEN</div>
+      <div class="login-mapel-ar">اللغة العربية — الصف الخامس</div>
+      <div class="login-mapel">Penilaian Sumatif Akhir Tahun (PSAT) Bahasa Arab Kelas 5</div>
+    </div>
+    <div class="login-title">🔐 Masuk ke Ujian</div>
+    <div id="loginNotif" class="notif"></div>
+    <div class="form-group">
+      <label>👤 Nama Siswa</label>
+      <div class="input-wrap">
+        <span class="input-icon">✏️</span>
+        <input type="text" id="usernameInput" placeholder="Tulis nama lengkapmu..." autocomplete="off">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>🔑 Kata Sandi (Password)</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="passwordInput" placeholder="Masukkan password...">
+        <button class="show-pass" onclick="togglePass()">👁️</button>
+      </div>
+    </div>
+    <button class="btn-login" onclick="doLogin()">🚀 ابدأ الامتحان — Mulai Ujian</button>
+    <div class="login-dev">Dikembangkan oleh <strong>Fajar Jauhari Shefryanto, S.Pd</strong></div>
+  </div>
+</div>
+
+<!-- PETUNJUK -->
+<div id="petunjukScreen" class="screen">
+  <div class="petunjuk-card">
+    <div class="petunjuk-header">
+      <div class="petunjuk-arabic">تعليمات الامتحان</div>
+      <h2>📋 Petunjuk Pengerjaan Ujian</h2>
+    </div>
+    <ul class="petunjuk-list">
+      <li><span>⏱️</span><span>Waktu ujian <strong>60 menit</strong>. Timer berjalan otomatis saat ujian dimulai.</span></li>
+      <li><span>📝</span><span>Kerjakan <strong>40 soal</strong> Bahasa Arab dengan teliti. Soal berisi teks dan kosakata Arab.</span></li>
+      <li><span>🔤</span><span>Beberapa soal menggunakan <strong>huruf Arab (ا ب ت)</strong>. Baca dengan teliti dari kanan ke kiri.</span></li>
+      <li><span>🖱️</span><span>Klik opsi jawaban untuk memilih. Klik lagi jika ingin mengubah jawaban.</span></li>
+      <li><span>🚩</span><span>Tandai soal <strong>ragu-ragu</strong>, lalu kembali sebelum waktu habis.</span></li>
+      <li><span>💾</span><span>Jawaban tersimpan otomatis. <strong>Jangan refresh</strong> halaman ini!</span></li>
+      <li><span>✅</span><span>Klik <strong>Selesai Ujian</strong> setelah semua soal selesai dikerjakan.</span></li>
+    </ul>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#e0e6f5"></div>Belum dijawab</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#43A047"></div>Sudah dijawab</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#FFB300"></div>Ragu-ragu</div>
+    </div>
+    <button class="btn-start" onclick="startUjian()">🎯 بِسْمِ اللهِ — Mulai Sekarang!</button>
+  </div>
+</div>
+
+<!-- UJIAN -->
+<div id="ujianScreen" class="screen no-print">
+  <div class="ujian-header">
+    <div class="header-left">
+      <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="header-logo">
+      <div class="header-info"><h3>SDN PLOSOBUDEN</h3><p>اللغة العربية — الصف الخامس</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+      <div class="timer-box" id="timerDisplay">60:00</div>
+      <div class="clock-box" id="clockDisplay">--:--:--</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;">
+      <div class="user-badge">👤 <span id="headerUser">Siswa</span></div>
+      <button class="btn-icon" id="musicBtn" onclick="toggleMusic()">🎵</button>
+      <button class="btn-icon" onclick="toggleDark()">🌙</button>
+      <button class="btn-icon" onclick="toggleFullscreen()">⛶</button>
+    </div>
+  </div>
+  <div class="progress-area">
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-label" id="progressLabel">0/40</div>
+  </div>
+  <div class="motivasi-bar" id="motivasiBar">
+    <span class="ar">أَحْسَنْتَ!</span>
+    <span class="id">Semangat mengerjakan soal Bahasa Arab! 📚</span>
+  </div>
+  <div class="ujian-body">
+    <div class="soal-panel">
+      <div class="soal-card" id="soalCard"><!-- Soal dirender JS --></div>
+      <div class="nav-btns">
+        <button class="btn-nav btn-prev" onclick="prevSoal()">⬅️ Sebelumnya</button>
+        <button class="btn-nav btn-ragu" id="btnRagu" onclick="toggleRagu()">🚩 Ragu-ragu</button>
+        <button class="btn-nav btn-next" onclick="nextSoal()">Berikutnya ➡️</button>
+      </div>
+      <div style="text-align:right"><button class="btn-selesai" onclick="confirmSelesai()">🏁 Selesai Ujian</button></div>
+    </div>
+    <div class="nav-panel">
+      <div class="nav-panel-title">Navigasi Soal</div>
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#e0e6f5"></div>Belum dijawab</div>
+      <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#43A047"></div>Sudah dijawab</div>
+      <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#FFB300"></div>Ragu-ragu</div>
+      <div class="nav-counts">✅ Dijawab: <span id="countAnswered">0</span><br>🚩 Ragu: <span id="countFlagged">0</span><br>⬜ Belum: <span id="countUnanswered">40</span></div>
+    </div>
+  </div>
+  <button class="mobile-nav-toggle" onclick="toggleMobileNav()">📋</button>
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+    <div class="nav-panel-title" style="margin-bottom:10px">Navigasi Soal</div>
+    <div class="nav-grid" id="navGridMobile"></div>
+  </div>
+</div>
+
+<!-- HASIL -->
+<div id="hasilScreen" class="screen">
+  <div class="hasil-container">
+    <div class="hasil-header">
+      <div class="hasil-arabic-title">نتيجة الامتحان — اللغة العربية</div>
+      <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="hasil-logo">
+      <div class="hasil-school">SDN PLOSOBUDEN — PSAT Bahasa Arab Kelas 5 — 2026</div>
+      <div class="hasil-nama" id="hasilNama">Nama Siswa</div>
+      <div class="hasil-mapel">اللغة العربية — Bahasa Arab</div>
+      <div class="score-circle"><div class="score-num" id="hasilNilai">0</div><div class="score-label">NILAI</div></div>
+      <div class="badge-predikat" id="hasilPredikat">—</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-val" id="statBenar">0</div><div class="stat-label">Benar</div></div>
+      <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-val" id="statSalah">0</div><div class="stat-label">Salah</div></div>
+      <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-val" id="statPersen">0%</div><div class="stat-label">Persentase</div></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">📊 Grafik Hasil per Kategori Soal</div>
+      <div class="chart-bars" id="chartBars"></div>
+    </div>
+    <div class="motivasi-hasil" id="motivasiHasil"><span class="ar">أَحْسَنْتَ يَا بَطَل!</span>Semangat terus belajar Bahasa Arab!</div>
+    <div class="hasil-actions no-print">
+      <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      <button class="btn-action btn-ulang" onclick="location.reload()">🔄 Ulang Ujian</button>
+    </div>
+    <div class="ranking-section no-print">
+      <div class="ranking-title">🏆 Papan Skor Lokal</div>
+      <div id="rankingList"></div>
+    </div>
+    <div class="pembahasan-section">
+      <div class="pembahasan-title">📚 Pembahasan Soal — شرح الأسئلة</div>
+      <div id="pembahasanList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalSelesai">
+  <div class="modal-box">
+    <div class="modal-icon">🏁</div>
+    <div class="modal-title">Selesaikan Ujian?</div>
+    <div class="modal-text" id="modalSelesaiText">Apakah kamu yakin ingin mengakhiri ujian?</div>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-no" onclick="closeModal()">❌ Belum</button>
+      <button class="modal-btn modal-btn-yes" onclick="submitUjian()">✅ Ya, Selesai</button>
+    </div>
+  </div>
+</div>
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<script>
+/* =============================================================
+   DATA SOAL — 40 Soal Bahasa Arab Kelas 5
+   Berdasarkan kisi-kisi PSAT: Taman, Perkenalan, Waktu,
+   Kata Tanya (Man/Maa/Kam/Fii Ayyi), Flora & Aktivitas Harian
+============================================================= */
+const SOAL = [
+
+/* ============ TEMA 1: DI TAMAN — في الحديقة (Soal 1-6) ============ */
+{id:1,tema:"في الحديقة",tingkat:"LOTS",
+pertanyaan:`Bacalah teks berikut dengan baik!<br><br><span class="ar-block">هَذِهِ حَدِيقَةٌ جَمِيلَةٌ. فِي الحَدِيقَةِ أَشْجَارٌ كَثِيرَةٌ وَأَزْهَارٌ مُتَنَوِّعَةٌ. الحَدِيقَةُ نَظِيفَةٌ وَوَاسِعَةٌ.</span><br>Berdasarkan teks di atas, kondisi taman tersebut adalah...`,
+gambar:null,
+opsi:["Kotor dan sempit","Bersih dan luas","Sepi dan gelap","Kecil dan indah"],
+jawaban:1,
+pembahasan:`<span class="ar">الحَدِيقَةُ نَظِيفَةٌ وَوَاسِعَةٌ</span> — artinya: Taman itu bersih (نَظِيفَةٌ) dan luas (وَاسِعَةٌ).`},
+
+{id:2,tema:"في الحديقة",tingkat:"LOTS",
+pertanyaan:`<span class="ar-block">فِي الحَدِيقَةِ أَشْجَارٌ كَثِيرَةٌ وَأَزْهَارٌ مُتَنَوِّعَةٌ وَعُصْفُورٌ يُغَنِّي.</span><br>Apa saja yang ada di dalam taman berdasarkan kalimat di atas?`,
+gambar:null,
+opsi:["Pohon-pohon, berbagai bunga, dan burung yang bernyanyi","Batu-batu, sungai, dan ikan-ikan","Kursi, meja, dan lampu taman","Kolam renang, perosotan, dan ayunan"],
+jawaban:0,
+pembahasan:`أَشْجَارٌ = pohon-pohon | أَزْهَارٌ مُتَنَوِّعَةٌ = bunga-bunga beraneka ragam | عُصْفُورٌ يُغَنِّي = burung yang bernyanyi.`},
+
+{id:3,tema:"في الحديقة",tingkat:"MOTS",
+pertanyaan:`Perhatikan kalimat berikut!<br><br><span class="ar-block">الحَدِيقَةُ فِي وَسَطِ المَدِينَةِ. يَذْهَبُ الأَطْفَالُ إِلَى الحَدِيقَةِ كُلَّ يَوْمِ أَحَد.</span><br>Di mana lokasi taman tersebut, dan kapan anak-anak pergi ke taman?`,
+gambar:null,
+opsi:["Di pinggir kota, setiap hari Sabtu","Di tengah kota, setiap hari Minggu","Di tepi sungai, setiap hari Jumat","Di depan sekolah, setiap hari Senin"],
+jawaban:1,
+pembahasan:`فِي وَسَطِ المَدِينَةِ = di tengah kota | يَوْمِ أَحَد = hari Minggu (Ahad). Anak-anak pergi ke taman setiap hari Minggu.`},
+
+{id:4,tema:"في الحديقة",tingkat:"MOTS",
+pertanyaan:`Kata <span class="ar-inline">حَدِيقَةٌ</span> dalam bahasa Arab artinya adalah...`,
+gambar:null,
+opsi:["Sekolah","Rumah","Taman","Pasar"],
+jawaban:2,
+pembahasan:`حَدِيقَةٌ = taman. Contoh lain: مَدْرَسَةٌ = sekolah | بَيْتٌ = rumah | سُوقٌ = pasar.`},
+
+{id:5,tema:"الوقت",tingkat:"LOTS",
+pertanyaan:`Gambar jam di bawah menunjukkan pukul tiga. Bagaimana cara menyebut pukul tiga dalam bahasa Arab?`,
+gambar:null,
+opsi:["السَّاعَةُ الثَّانِيَةُ","السَّاعَةُ الثَّالِثَةُ","السَّاعَةُ الرَّابِعَةُ","السَّاعَةُ الأُولَى"],
+jawaban:1,
+pembahasan:`Angka urutan dalam bahasa Arab: الأُولَى(1) — الثَّانِيَةُ(2) — الثَّالِثَةُ(3) — الرَّابِعَةُ(4). Jadi pukul 3 = السَّاعَةُ الثَّالِثَةُ.`},
+
+{id:6,tema:"التعارف",tingkat:"LOTS",
+pertanyaan:`Kata tanya yang digunakan untuk menanyakan nama seseorang dalam bahasa Arab adalah...`,
+gambar:null,
+opsi:["مَا اسْمُكَ؟","كَيْفَ حَالُكَ؟","أَيْنَ تَسْكُنُ؟","مَتَى تَذْهَبُ؟"],
+jawaban:0,
+pembahasan:`مَا اسْمُكَ؟ = Siapa namamu? (untuk laki-laki) | مَا اسْمُكِ؟ (untuk perempuan). Ini adalah ungkapan standar menanyakan nama dalam perkenalan bahasa Arab.`},
+
+/* ============ TEMA 2: PERKENALAN — التعارف (Soal 7-9) ============ */
+{id:7,tema:"التعارف",tingkat:"LOTS",
+pertanyaan:`Bacalah percakapan berikut!<br><br><span class="ar-block">أَحْمَد: السَّلَامُ عَلَيْكُمْ!<br>عُمَر: وَعَلَيْكُمُ السَّلَام! مَا اسْمُكَ؟<br>أَحْمَد: اسْمِي أَحْمَد. وَأَنْتَ؟<br>عُمَر: اسْمِي عُمَر. يُسْعِدُنِي لِقَاؤُكَ!</span><br>Apa nama kedua anak yang sedang berkenalan?`,
+gambar:null,
+opsi:["Ali dan Hassan","Ahmad dan Umar","Muhammad dan Ibrahim","Yusuf dan Musa"],
+jawaban:1,
+pembahasan:`اسْمِي أَحْمَد = namaku Ahmad | اسْمِي عُمَر = namaku Umar. Keduanya saling berkenalan dengan cara yang sopan.`},
+
+{id:8,tema:"التعارف",tingkat:"MOTS",
+pertanyaan:`Jawaban yang tepat untuk pertanyaan <span class="ar-inline">مَا اسْمُكَ؟</span> adalah...`,
+gambar:null,
+opsi:["أَنَا بِخَيْر، شُكْرًا","اسْمِي مُحَمَّد","أَنَا مِنَ المَدِينَةِ","عُمُرِي عَشْرُ سَنَوَات"],
+jawaban:1,
+pembahasan:`مَا اسْمُكَ؟ = Siapa namamu? Jawaban yang tepat adalah اسْمِي ... = namaku ... Pilihan lain tidak sesuai: بِخَيْر = baik-baik saja (jawaban كَيْفَ حَالُكَ), dll.`},
+
+{id:9,tema:"أدوات الاستفهام",tingkat:"MOTS",
+pertanyaan:`Kata tanya <span class="ar-inline">مَنْ</span> dalam bahasa Arab digunakan untuk bertanya tentang...`,
+gambar:null,
+opsi:["Waktu (kapan)","Tempat (di mana)","Orang (siapa)","Jumlah (berapa)"],
+jawaban:2,
+pembahasan:`مَنْ = siapa (untuk orang) | مَا / مَاذَا = apa | أَيْنَ = di mana | مَتَى = kapan | كَمْ = berapa. Contoh: مَنْ هَذَا؟ = Siapa ini?`},
+
+/* ============ TEMA 3: WAKTU — الوقت (Soal 10-17) ============ */
+{id:10,tema:"الوقت",tingkat:"LOTS",
+pertanyaan:`Bagaimana cara mengatakan "pukul enam" dalam bahasa Arab?`,
+gambar:null,
+opsi:["السَّاعَةُ الخَامِسَةُ","السَّاعَةُ السَّادِسَةُ","السَّاعَةُ السَّابِعَةُ","السَّاعَةُ الثَّامِنَةُ"],
+jawaban:1,
+pembahasan:`Angka urutan: خَامِسَة(5) — سَادِسَة(6) — سَابِعَة(7) — ثَامِنَة(8). Pukul enam = السَّاعَةُ السَّادِسَةُ.`},
+
+{id:11,tema:"الوقت",tingkat:"LOTS",
+pertanyaan:`<span class="ar-block">السَّاعَةُ الآنَ السَّابِعَةُ وَالنِّصْفُ صَبَاحًا.</span><br>Kalimat di atas menunjukkan waktu pukul...`,
+gambar:null,
+opsi:["07.00 pagi","07.30 pagi","07.15 pagi","07.45 pagi"],
+jawaban:1,
+pembahasan:`السَّابِعَةُ = tujuh | النِّصْفُ = setengah (30 menit) | صَبَاحًا = pagi. Jadi: السَّاعَةُ السَّابِعَةُ وَالنِّصْفُ صَبَاحًا = pukul 07.30 pagi.`},
+
+{id:12,tema:"أدوات الاستفهام",tingkat:"LOTS",
+pertanyaan:`Kata tanya <span class="ar-inline">كَمِ السَّاعَةُ؟</span> artinya adalah...`,
+gambar:null,
+opsi:["Di mana jam?","Kapan jam berbunyi?","Pukul berapa sekarang?","Berapa banyak jam?"],
+jawaban:2,
+pembahasan:`كَمِ السَّاعَةُ؟ adalah ungkapan baku untuk menanyakan waktu dalam bahasa Arab. Artinya "Pukul berapa sekarang?" كَمْ = berapa | السَّاعَةُ = jam/waktu.`},
+
+{id:13,tema:"الوقت",tingkat:"MOTS",
+pertanyaan:`Pasangkan dengan benar! Bilangan berikut dalam bahasa Arab:<br><br><span class="ar-block">١ — ٢ — ٣ — ٤ — ٥</span><br>Urutan yang benar untuk angka 1 sampai 5 adalah...`,
+gambar:null,
+opsi:["وَاحِد — اثْنَان — ثَلَاثَة — أَرْبَعَة — خَمْسَة","اثْنَان — وَاحِد — خَمْسَة — ثَلَاثَة — أَرْبَعَة","خَمْسَة — أَرْبَعَة — ثَلَاثَة — اثْنَان — وَاحِد","ثَلَاثَة — وَاحِد — اثْنَان — خَمْسَة — أَرْبَعَة"],
+jawaban:0,
+pembahasan:`Angka Arab 1-5: ١=وَاحِد | ٢=اثْنَان | ٣=ثَلَاثَة | ٤=أَرْبَعَة | ٥=خَمْسَة. Hafalkanlah angka-angka dasar ini!`},
+
+{id:14,tema:"الوقت",tingkat:"LOTS",
+pertanyaan:`Keterangan waktu <span class="ar-inline">صَبَاحًا</span> artinya...`,
+gambar:null,
+opsi:["Malam","Siang","Sore","Pagi"],
+jawaban:3,
+pembahasan:`Keterangan waktu dalam bahasa Arab: صَبَاحًا = pagi | ظُهْرًا = siang | عَصْرًا = sore | مَسَاءً = sore/petang | لَيْلًا = malam.`},
+
+{id:15,tema:"في الحديقة",tingkat:"HOTS",
+pertanyaan:`Bacalah teks berikut dengan cermat!<br><br><span class="ar-block">الحَدِيقَةُ مَكَانٌ جَمِيلٌ. فِيهَا أَشْجَارٌ طَوِيلَةٌ وَأَزْهَارٌ مُلَوَّنَةٌ. يَجْلِسُ الأَطْفَالُ تَحْتَ الشَّجَرَةِ وَيَلْعَبُونَ بِسَعَادَةٍ.</span><br>Apa yang dilakukan anak-anak di taman berdasarkan teks di atas? Analisislah!`,
+gambar:null,
+opsi:["Anak-anak belajar membaca di perpustakaan taman","Anak-anak duduk di bawah pohon dan bermain dengan gembira","Anak-anak berlari mengelilingi bunga-bunga","Anak-anak memanjat pohon-pohon yang tinggi"],
+jawaban:1,
+pembahasan:`يَجْلِسُ الأَطْفَالُ = anak-anak duduk | تَحْتَ الشَّجَرَةِ = di bawah pohon | يَلْعَبُونَ = mereka bermain | بِسَعَادَةٍ = dengan gembira/bahagia.`},
+
+{id:16,tema:"الوقت",tingkat:"MOTS",
+pertanyaan:`Perhatikan pertanyaan ini:<br><br><span class="ar-block">فِي أَيِّ سَاعَةٍ تَذْهَبُ إِلَى المَدْرَسَةِ؟</span><br>Terjemahan yang tepat untuk kalimat tersebut adalah...`,
+gambar:null,
+opsi:["Di mana kamu pergi bersekolah?","Pukul berapa kamu pergi ke sekolah?","Kapan kamu pulang dari sekolah?","Mengapa kamu pergi ke sekolah?"],
+jawaban:1,
+pembahasan:`فِي أَيِّ سَاعَةٍ = pukul berapa (di jam berapa) | تَذْهَبُ = kamu pergi | إِلَى المَدْرَسَةِ = ke sekolah. فِي أَيِّ = di/dalam yang mana (berfungsi untuk menanyakan waktu).`},
+
+{id:17,tema:"الوقت",tingkat:"HOTS",
+pertanyaan:`Amira bangun pukul 5 pagi, lalu salat Subuh. Ia sarapan pukul 6.30, dan berangkat sekolah pukul 7.<br><br>Bagaimana cara mengatakan jadwal Amira dalam bahasa Arab?<br>Pilih susunan yang BENAR!`,
+gambar:null,
+opsi:["تَسْتَيْقِظُ السَّاعَةَ الخَامِسَةَ — تُصَلِّي الفَجْرَ — تَتَنَاوَلُ الفُطُورَ — تَذْهَبُ إِلَى المَدْرَسَةِ","تَذْهَبُ إِلَى المَدْرَسَةِ — ثُمَّ تُصَلِّي — ثُمَّ تَتَنَاوَلُ الفُطُورَ","تَتَنَاوَلُ الفُطُورَ أَوَّلًا ثُمَّ تُصَلِّي الفَجْرَ","تَذْهَبُ أَوَّلًا ثُمَّ تَسْتَيْقِظُ ثُمَّ تُصَلِّي"],
+jawaban:0,
+pembahasan:`Urutan kegiatan Amira: تَسْتَيْقِظُ = bangun | تُصَلِّي الفَجْرَ = salat Subuh | تَتَنَاوَلُ الفُطُورَ = sarapan | تَذْهَبُ إِلَى المَدْرَسَةِ = pergi ke sekolah.`},
+
+/* ============ TEMA 4: KATA TANYA — أدوات الاستفهام (Soal 18-22) ============ */
+{id:18,tema:"أدوات الاستفهام",tingkat:"LOTS",
+pertanyaan:`Pertanyaan <span class="ar-inline">فِي أَيِّ فَصْلٍ أَنْتَ؟</span> artinya adalah...`,
+gambar:null,
+opsi:["Kamu tinggal di mana?","Kamu ada di kelas berapa?","Kamu dari mana?","Kapan kamu ke sekolah?"],
+jawaban:1,
+pembahasan:`فِي أَيِّ = di/dalam yang mana | فَصْلٍ = kelas/ruang kelas | أَنْتَ = kamu. Jadi فِي أَيِّ فَصْلٍ أَنْتَ؟ = Kamu ada di kelas berapa?`},
+
+{id:19,tema:"الأزهار",tingkat:"LOTS",
+pertanyaan:`Kata <span class="ar-inline">وَرْدَةٌ</span> dalam bahasa Arab artinya...`,
+gambar:null,
+opsi:["Pohon","Bunga mawar","Rumput","Daun"],
+jawaban:1,
+pembahasan:`وَرْدَةٌ = mawar (bunga mawar). Kosakata bunga lain: يَاسَمِين = melati | زَهَرَة عَبَّاد الشَّمْس = bunga matahari | أُقْحُوَان = krisan.`},
+
+{id:20,tema:"الوقت",tingkat:"MOTS",
+pertanyaan:`Bilangan urutan ke-10 dalam bahasa Arab untuk jam adalah...`,
+gambar:null,
+opsi:["السَّاعَةُ التَّاسِعَةُ","السَّاعَةُ العَاشِرَةُ","السَّاعَةُ الحَادِيَةَ عَشْرَةَ","السَّاعَةُ الثَّانِيَةَ عَشْرَةَ"],
+jawaban:1,
+pembahasan:`Bilangan urutan: ١=أَوَّل/أُولَى | ٥=خَامِس | ٩=تَاسِع | ١٠=عَاشِر → السَّاعَةُ العَاشِرَةُ = pukul sepuluh.`},
+
+{id:21,tema:"الأزهار",tingkat:"MOTS",
+pertanyaan:`Perhatikan daftar berikut:<br><br><span class="ar-block">وَرْدَةٌ — يَاسَمِينُ — قِطَّةٌ — زَنْبَقٌ — أُقْحُوَانُ</span><br>Manakah kata yang BUKAN termasuk jenis bunga?`,
+gambar:null,
+opsi:["وَرْدَةٌ","يَاسَمِينُ","قِطَّةٌ","زَنْبَقٌ"],
+jawaban:2,
+pembahasan:`قِطَّةٌ = kucing (hewan, bukan bunga) | وَرْدَةٌ = mawar | يَاسَمِينُ = melati | زَنْبَقٌ = anggrek/lily. Yang bukan bunga adalah قِطَّةٌ.`},
+
+{id:22,tema:"التعارف",tingkat:"MOTS",
+pertanyaan:`Bacalah percakapan berikut!<br><br><span class="ar-block">المُعَلِّمَةُ: مَنْ غَائِبٌ اليَوْمَ؟<br>الطُّلَّاب: لَيْلَى غَائِبَةٌ يَا مُعَلِّمَةُ.<br>المُعَلِّمَةُ: لِمَاذَا؟<br>الطُّلَّاب: هِيَ مَرِيضَةٌ.</span><br>Kata tanya yang digunakan guru untuk bertanya siapa yang absen adalah...`,
+gambar:null,
+opsi:["مَاذَا","أَيْنَ","مَنْ","كَيْفَ"],
+jawaban:2,
+pembahasan:`مَنْ = siapa, digunakan untuk bertanya tentang orang. مَنْ غَائِبٌ = siapa yang absen. Kata tanya lain: مَاذَا = apa | أَيْنَ = di mana | كَيْفَ = bagaimana.`},
+
+/* ============ TEMA 5: FLORA & AKTIVITAS HARIAN (Soal 23-30) ============ */
+{id:23,tema:"الأزهار",tingkat:"LOTS",
+pertanyaan:`Bunga yang dalam bahasa Arab disebut <span class="ar-inline">يَاسَمِينُ</span> adalah...`,
+gambar:null,
+opsi:["Mawar","Melati","Anggrek","Bunga Matahari"],
+jawaban:1,
+pembahasan:`يَاسَمِينُ = melati. Kosakata bunga: وَرْدَةٌ = mawar | يَاسَمِينُ = melati | زَهَرَةُ عَبَّادِ الشَّمْسِ = bunga matahari | أُقْحُوَانُ = krisan.`},
+
+{id:24,tema:"الوقت",tingkat:"HOTS",
+pertanyaan:`Perhatikan jadwal harian berikut:<br><br><span class="ar-block">السَّاعَةُ الخَامِسَةُ — صَلَاةُ الفَجْرِ<br>السَّاعَةُ السَّابِعَةُ — المَدْرَسَةُ<br>السَّاعَةُ الثَّانِيَةَ عَشْرَةَ — صَلَاةُ الظُّهْرِ<br>السَّاعَةُ السَّابِعَةُ مَسَاءً — صَلَاةُ العِشَاءِ</span><br>Berapa jam jarak antara salat Subuh dan salat Dhuhur?`,
+gambar:null,
+opsi:["5 jam","6 jam","7 jam","8 jam"],
+jawaban:2,
+pembahasan:`Subuh pukul 5 (الخَامِسَةُ) — Dhuhur pukul 12 (الثَّانِيَةَ عَشْرَةَ). Selisihnya = 12 - 5 = 7 jam. السَّاعَةُ الثَّانِيَةَ عَشْرَةَ = pukul dua belas.`},
+
+{id:25,tema:"الأنشطة",tingkat:"LOTS",
+pertanyaan:`Kata kerja <span class="ar-inline">يَلْعَبُ</span> dalam bahasa Arab artinya...`,
+gambar:null,
+opsi:["Makan","Tidur","Bermain","Membaca"],
+jawaban:2,
+pembahasan:`يَلْعَبُ = dia (laki-laki) bermain | يَأْكُلُ = makan | يَنَامُ = tidur | يَقْرَأُ = membaca | يَكْتُبُ = menulis. Kosakata kerja harian sangat penting!`},
+
+{id:26,tema:"الأنشطة",tingkat:"MOTS",
+pertanyaan:`Kelompokkan aktivitas berikut sesuai waktunya!<br><br><span class="ar-block">يُصَلِّي الفَجْرَ — يَتَنَاوَلُ الغَدَاءَ — يَنَامُ — يَذْهَبُ إِلَى المَدْرَسَةِ</span><br>Aktivitas yang dilakukan pada PAGI HARI (صَبَاحًا) adalah...`,
+gambar:null,
+opsi:["يَنَامُ — يَتَنَاوَلُ الغَدَاءَ","يُصَلِّي الفَجْرَ — يَذْهَبُ إِلَى المَدْرَسَةِ","يَتَنَاوَلُ الغَدَاءَ — يَنَامُ","يَذْهَبُ — يَنَامُ"],
+jawaban:1,
+pembahasan:`Aktivitas pagi hari: يُصَلِّي الفَجْرَ = salat Subuh (di pagi buta) | يَذْهَبُ إِلَى المَدْرَسَةِ = pergi ke sekolah (pagi). يَتَنَاوَلُ الغَدَاءَ = makan siang | يَنَامُ = tidur (malam).`},
+
+{id:27,tema:"الأنشطة",tingkat:"LOTS",
+pertanyaan:`<span class="ar-block">يَقْرَأُ أَحْمَد الكِتَابَ فِي المَكْتَبَةِ.</span><br>Terjemahan kalimat di atas adalah...`,
+gambar:null,
+opsi:["Ahmad menulis buku di perpustakaan","Ahmad membaca buku di perpustakaan","Ahmad membeli buku di toko","Ahmad meminjam buku dari temannya"],
+jawaban:1,
+pembahasan:`يَقْرَأُ = membaca | الكِتَابَ = buku | فِي المَكْتَبَةِ = di perpustakaan. Jadi: Ahmad membaca buku di perpustakaan.`},
+
+{id:28,tema:"أدوات الاستفهام",tingkat:"MOTS",
+pertanyaan:`Jodohkan kata tanya dengan artinya yang tepat!<br><br><span class="ar-block">مَنْ — مَا — كَمْ — فِي أَيِّ</span><br>Pasangan yang BENAR adalah...`,
+gambar:null,
+opsi:["مَنْ=apa | مَا=siapa | كَمْ=di mana | فِي أَيِّ=berapa","مَنْ=siapa | مَا=apa | كَمْ=berapa | فِي أَيِّ=di/dalam yang mana","مَنْ=kapan | مَا=berapa | كَمْ=apa | فِي أَيِّ=siapa","مَنْ=di mana | مَا=kapan | كَمْ=siapa | فِي أَيِّ=apa"],
+jawaban:1,
+pembahasan:`Kata tanya Arab: مَنْ = siapa (orang) | مَا / مَاذَا = apa (benda/hal) | كَمْ = berapa (jumlah) | فِي أَيِّ = di/dalam yang mana (tempat/waktu spesifik).`},
+
+{id:29,tema:"الأزهار",tingkat:"MOTS",
+pertanyaan:`Perhatikan kalimat ini!<br><br><span class="ar-block">فِي الحَدِيقَةِ أَزْهَارٌ كَثِيرَةٌ: الوَرْدُ وَالأُقْحُوَانُ وَالزَّنْبَقُ وَالنَّرْجِسُ.</span><br>Berdasarkan kalimat di atas, berapa jenis bunga yang disebutkan?`,
+gambar:null,
+opsi:["2 jenis","3 jenis","4 jenis","5 jenis"],
+jawaban:2,
+pembahasan:`Jenis bunga yang disebutkan: الوَرْدُ (mawar) — الأُقْحُوَانُ (krisan) — الزَّنْبَقُ (lily/anggrek) — النَّرْجِسُ (narsis). Total = 4 jenis bunga.`},
+
+{id:30,tema:"الأنشطة",tingkat:"MOTS",
+pertanyaan:`Sebutkan kata kerja yang artinya "menulis" dalam bahasa Arab!`,
+gambar:null,
+opsi:["يَلْعَبُ","يَأْكُلُ","يَكْتُبُ","يَشْرَبُ"],
+jawaban:2,
+pembahasan:`يَكْتُبُ = menulis | يَلْعَبُ = bermain | يَأْكُلُ = makan | يَشْرَبُ = minum. Ingat: kata kerja Arab selalu dimulai dengan huruf mudari'!`},
+
+/* ============ SOAL TAMBAHAN — HOTS & PENGUATAN (Soal 31-40) ============ */
+{id:31,tema:"أدوات الاستفهام",tingkat:"LOTS",
+pertanyaan:`Kata tanya <span class="ar-inline">مَاذَا</span> digunakan untuk bertanya tentang...`,
+gambar:null,
+opsi:["Orang (siapa)","Benda atau kegiatan (apa)","Jumlah (berapa)","Waktu (kapan)"],
+jawaban:1,
+pembahasan:`مَاذَا = apa (digunakan untuk benda atau kegiatan). Contoh: مَاذَا تَفْعَلُ؟ = Apa yang kamu lakukan? Berbeda dengan مَنْ (siapa) untuk orang.`},
+
+{id:32,tema:"الوقت",tingkat:"LOTS",
+pertanyaan:`Cara mengatakan "pukul delapan pagi" dalam bahasa Arab adalah...`,
+gambar:null,
+opsi:["السَّاعَةُ الثَّامِنَةُ مَسَاءً","السَّاعَةُ الثَّامِنَةُ صَبَاحًا","السَّاعَةُ التَّاسِعَةُ صَبَاحًا","السَّاعَةُ السَّابِعَةُ لَيْلًا"],
+jawaban:1,
+pembahasan:`الثَّامِنَةُ = kedelapan (pukul 8) | صَبَاحًا = pagi. Jadi: السَّاعَةُ الثَّامِنَةُ صَبَاحًا = pukul delapan pagi.`},
+
+{id:33,tema:"أدوات الاستفهام",tingkat:"MOTS",
+pertanyaan:`Pilih pertanyaan yang TEPAT untuk jawaban berikut:<br><br><span class="ar-block">أَنَا فِي الفَصْلِ الخَامِسِ.</span>`,
+gambar:null,
+opsi:["مَنْ أَنْتَ؟","فِي أَيِّ فَصْلٍ أَنْتَ؟","كَيْفَ حَالُكَ؟","أَيْنَ تَسْكُنُ؟"],
+jawaban:1,
+pembahasan:`أَنَا فِي الفَصْلِ الخَامِسِ = Saya di kelas lima. Pertanyaan yang tepat adalah فِي أَيِّ فَصْلٍ أَنْتَ؟ = Kamu di kelas berapa? فِي أَيِّ = di yang mana (menanyakan kelas/tempat).`},
+
+{id:34,tema:"الأزهار",tingkat:"LOTS",
+pertanyaan:`<span class="ar-inline">زَهَرَةُ عَبَّادِ الشَّمْسِ</span> dalam bahasa Indonesia artinya...`,
+gambar:null,
+opsi:["Bunga melati","Bunga mawar","Bunga matahari","Bunga anggrek"],
+jawaban:2,
+pembahasan:`زَهَرَةُ عَبَّادِ الشَّمْسِ = bunga matahari. عَبَّاد الشَّمْس artinya 'penyembah matahari' karena bunga ini selalu menghadap ke arah matahari.`},
+
+{id:35,tema:"الأنشطة",tingkat:"MOTS",
+pertanyaan:`Bacalah teks berikut!<br><br><span class="ar-block">يَسْتَيْقِظُ عَلِيٌّ فِي الصَّبَاحِ المُبَكِّرِ. يُصَلِّي وَيَتَوَضَّأُ. ثُمَّ يَتَنَاوَلُ الفُطُورَ مَعَ أُسْرَتِهِ. بَعْدَ ذَلِكَ يَذْهَبُ إِلَى المَدْرَسَةِ.</span><br>Apa yang dilakukan Ali SETELAH sarapan?`,
+gambar:null,
+opsi:["Salat dan wudu","Bangun tidur","Pergi ke sekolah","Bermain bersama teman"],
+jawaban:2,
+pembahasan:`بَعْدَ ذَلِكَ = setelah itu | يَذْهَبُ إِلَى المَدْرَسَةِ = pergi ke sekolah. Urutan: bangun → wudu & salat → sarapan → pergi ke sekolah.`},
+
+{id:36,tema:"التعارف",tingkat:"HOTS",
+pertanyaan:`Perhatikan dialog ini!<br><br><span class="ar-block">سَارَة: مَرْحَبًا! مَا اسْمُكِ؟<br>نُورَ: اسْمِي نُورَ. وَأَنْتِ؟<br>سَارَة: اسْمِي سَارَة. مِنْ أَيِّ صَفٍّ أَنْتِ؟<br>نُورَ: أَنَا مِنَ الصَّفِّ الخَامِسِ. وَأَنْتِ؟<br>سَارَة: أَنَا مِنَ الصَّفِّ السَّادِسِ.</span><br>Siapa yang berada di kelas lebih tinggi?`,
+gambar:null,
+opsi:["Nura, karena di kelas lima","Sarah, karena di kelas enam","Keduanya di kelas yang sama","Tidak disebutkan dalam dialog"],
+jawaban:1,
+pembahasan:`الصَّفِّ الخَامِسِ = kelas lima (Nura) | الصَّفِّ السَّادِسِ = kelas enam (Sarah). Kelas enam lebih tinggi dari kelas lima, jadi Sarah berada di kelas yang lebih tinggi.`},
+
+{id:37,tema:"أدوات الاستفهام",tingkat:"HOTS",
+pertanyaan:`Bacalah teks dan jawab pertanyaannya!<br><br><span class="ar-block">عِنْدِي حَدِيقَةٌ صَغِيرَةٌ فِيهَا خَمْسَةُ أَنْوَاعٍ مِنَ الأَزْهَارِ وَعَشَرَةُ أَشْجَارٍ.</span><br>Pertanyaan yang TEPAT untuk jawaban <span class="ar-inline">خَمْسَةٌ</span> (lima) adalah...`,
+gambar:null,
+opsi:["مَنْ فِي الحَدِيقَةِ؟","مَا فِي الحَدِيقَةِ؟","كَمْ نَوْعًا مِنَ الأَزْهَارِ فِي الحَدِيقَةِ؟","فِي أَيِّ مَكَانٍ الحَدِيقَةُ؟"],
+jawaban:2,
+pembahasan:`Jawaban خَمْسَةٌ (lima) adalah jawaban untuk pertanyaan jumlah. Kata tanya untuk jumlah adalah كَمْ = berapa. Pertanyaan: كَمْ نَوْعًا مِنَ الأَزْهَارِ؟ = Berapa jenis bunga? Jawaban: خَمْسَةُ أَنْوَاعٍ = lima jenis.`},
+
+{id:38,tema:"الأنشطة",tingkat:"HOTS",
+pertanyaan:`Farida ingin bercerita tentang kegiatannya dalam bahasa Arab. Ia bermain di taman pukul 4 sore bersama temannya, lalu pulang pukul 6 sore.<br><br>Kalimat Arab yang PALING TEPAT untuk menggambarkan cerita Farida adalah...`,
+gambar:null,
+opsi:["تَلْعَبُ فَرِيدَةُ فِي الحَدِيقَةِ السَّاعَةَ الرَّابِعَةَ عَصْرًا مَعَ أَصْدِقَائِهَا.","تَنَامُ فَرِيدَةُ فِي البَيْتِ السَّاعَةَ السَّادِسَةَ مَسَاءً.","تَذْهَبُ فَرِيدَةُ إِلَى المَدْرَسَةِ صَبَاحًا.","تَتَنَاوَلُ فَرِيدَةُ الغَدَاءَ السَّاعَةَ الثَّانِيَةَ عَشْرَةَ."],
+jawaban:0,
+pembahasan:`تَلْعَبُ = bermain | فَرِيدَةُ = Farida | فِي الحَدِيقَةِ = di taman | السَّاعَةَ الرَّابِعَةَ عَصْرًا = pukul empat sore | مَعَ أَصْدِقَائِهَا = bersama teman-temannya.`},
+
+{id:39,tema:"أدوات الاستفهام",tingkat:"HOTS",
+pertanyaan:`Guru bertanya kepada murid-muridnya. Perhatikan jawaban setiap murid:<br><br><span class="ar-block">عَلِيٌّ: أَنَا فِي الصَّفِّ الخَامِسِ.<br>زَيْنَب: عِنْدِي عَشْرُ سَنَوَاتٍ.<br>سَامِي: أَنَا مِنَ الفَصْلِ الخَامِسِ "ب".</span><br>Kata tanya APA yang digunakan guru untuk mendapat jawaban dari Zainab?`,
+gambar:null,
+opsi:["فِي أَيِّ فَصْلٍ أَنْتِ؟","كَمْ عُمْرُكِ؟","مَنْ أَنْتِ؟","مِنْ أَيْنَ أَنْتِ؟"],
+jawaban:1,
+pembahasan:`Zainab menjawab عِنْدِي عَشْرُ سَنَوَاتٍ = saya berumur 10 tahun. Jawaban ini merespons pertanyaan tentang usia. كَمْ عُمْرُكِ؟ = Berapa umurmu? Kata kunci: كَمْ = berapa.`},
+
+{id:40,tema:"الأزهار والأنشطة",tingkat:"HOTS",
+pertanyaan:`Bacalah teks berikut dengan seksama!<br><br><span class="ar-block">فِي حَدِيقَةِ المَدْرَسَةِ أَزْهَارٌ جَمِيلَةٌ. يُحِبُّ الطُّلَّابُ أَنْ يَجْلِسُوا هُنَاكَ وَيَقْرَؤُوا الكُتُبَ فِي وَقْتِ الفَرَاغِ. المُعَلِّمُ يَقُولُ: "الحَدِيقَةُ مَكَانٌ جَيِّدٌ لِلتَّعَلُّمِ!"</span><br>Apa pesan utama yang disampaikan guru dalam teks di atas?`,
+gambar:null,
+opsi:["Siswa tidak boleh bermain di taman sekolah","Taman adalah tempat yang baik untuk belajar","Bunga-bunga di taman sangat mahal harganya","Siswa harus selalu membawa buku ke taman"],
+jawaban:1,
+pembahasan:`المُعَلِّمُ يَقُولُ = guru berkata | الحَدِيقَةُ = taman | مَكَانٌ جَيِّدٌ = tempat yang baik | لِلتَّعَلُّمِ = untuk belajar. Pesan guru: taman adalah tempat yang baik untuk belajar.`}
+];
+
+/* =============================================================
+   VARIABEL GLOBAL
+============================================================= */
+let soalAcak=[],currentIndex=0,jawaban={},flagged=new Set();
+let timerInterval=null,clockInterval=null,waktuSisa=3600;
+let namaUser='',isDark=false,musicOn=false,audioCtx=null,musicTimer=null;
+const PASS="123";
+
+const motivasiList=[
+  {ar:"أَحْسَنْتَ!",id:"Bagus sekali! Kerjakan dengan teliti! 📚"},
+  {ar:"اللَّهُ مَعَكَ!",id:"Allah bersamamu! Semangat terus! ✨"},
+  {ar:"اقْرَأْ بِتَأَنٍّ!",id:"Bacalah dengan tenang dan teliti! 🔤"},
+  {ar:"أَنْتَ مُمْتَاز!",id:"Kamu luar biasa! Teruskan! 🌟"},
+  {ar:"بِسْمِ اللهِ!",id:"Mulai dengan Bismillah, pasti bisa! 💪"},
+  {ar:"لَا تَيْأَسْ!",id:"Jangan menyerah! Masih ada waktu! ⏱️"},
+  {ar:"اجْتَهِدْ!",id:"Bersungguh-sungguhlah! Hasilnya pasti baik! 🎯"},
+];
+
+/* =============================================================
+   INIT
+============================================================= */
+window.addEventListener('load',()=>setTimeout(()=>showScreen('loginScreen'),2200));
+window.addEventListener('beforeunload',e=>{
+  if(document.getElementById('ujianScreen').classList.contains('active')){
+    e.preventDefault();e.returnValue='Ujian masih berlangsung!';return e.returnValue;
+  }
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('passwordInput').addEventListener('keypress',e=>{if(e.key==='Enter')doLogin();});
+  document.getElementById('usernameInput').addEventListener('keypress',e=>{if(e.key==='Enter')document.getElementById('passwordInput').focus();});
+});
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+/* LOGIN */
+function togglePass(){const i=document.getElementById('passwordInput');i.type=i.type==='password'?'text':'password';}
+function doLogin(){
+  const user=document.getElementById('usernameInput').value.trim();
+  const pass=document.getElementById('passwordInput').value;
+  const notif=document.getElementById('loginNotif');
+  notif.className='notif';notif.style.display='none';
+  if(!user){notif.textContent='❌ Nama siswa tidak boleh kosong!';notif.className='notif error';return;}
+  if(pass!==PASS){notif.textContent='🔒 كَلِمَةُ السِّرِّ خَاطِئَةٌ — Password salah! Hubungi guru.';notif.className='notif error';playBeep(200);return;}
+  namaUser=user;
+  notif.textContent='✅ مَرْحَبًا يَا '+user+'! Login berhasil!';
+  notif.className='notif success';
+  setTimeout(()=>showScreen('petunjukScreen'),1000);
+}
+
+/* UJIAN */
+function startUjian(){
+  soalAcak=shuffle([...SOAL]);
+  currentIndex=0;jawaban={};flagged=new Set();waktuSisa=3600;
+  document.getElementById('headerUser').textContent=namaUser;
+  showScreen('ujianScreen');
+  renderNavGrid();renderSoal();startTimer();startClock();startMotivasiRotation();
+  try{document.documentElement.requestFullscreen();}catch(e){}
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+function renderSoal(){
+  const soal=soalAcak[currentIndex];
+  const card=document.getElementById('soalCard');
+  const opsiAcak=shuffle([0,1,2,3]);
+  const labels=['A','B','C','D'];
+  const badgeClass=soal.tingkat==='LOTS'?'badge-lots':soal.tingkat==='MOTS'?'badge-mots':'badge-hots';
+  const badgeIcon=soal.tingkat==='LOTS'?'🟢':soal.tingkat==='MOTS'?'🔵':'🔴';
+  const ua=jawaban[soal.id];
+  let gambarHtml='';
+  if(soal.gambar)gambarHtml=`<img src="${soal.gambar}" alt="Ilustrasi" class="soal-img" onerror="this.style.display='none'">`;
+  let opsiHtml='';
+  opsiAcak.forEach((origIdx,di)=>{
+    const sel=ua!==undefined&&ua===origIdx;
+    // cek apakah opsi mengandung Arab
+    const hasAr=soal.opsi[origIdx].match(/[\u0600-\u06FF]/);
+    const opsiClass=hasAr?'opsi-text-ar':'';
+    opsiHtml+=`<li class="opsi-item${sel?' selected':''}" onclick="pilihJawaban(${origIdx},this)">
+      <span class="opsi-label">${labels[di]}</span>
+      <span class="${opsiClass}">${soal.opsi[origIdx]}</span></li>`;
+  });
+  card.innerHTML=`
+    <div style="margin-bottom:8px">
+      <span class="soal-badge ${badgeClass}">${badgeIcon} ${soal.tingkat}</span>
+      <span class="soal-badge badge-tema">${soal.tema}</span>
+    </div>
+    <div class="soal-num">الـسـؤال ${currentIndex+1} مِنْ ${soalAcak.length} — Soal ${currentIndex+1} dari ${soalAcak.length}</div>
+    <div class="soal-text">${soal.pertanyaan}</div>
+    ${gambarHtml}
+    <ul class="opsi-list">${opsiHtml}</ul>`;
+  const btnRagu=document.getElementById('btnRagu');
+  if(flagged.has(soal.id)){btnRagu.classList.add('active');btnRagu.textContent='🚩 Ragu ✓';}
+  else{btnRagu.classList.remove('active');btnRagu.textContent='🚩 Ragu-ragu';}
+  updateProgress();updateNavGrid();
+  card.style.animation='none';card.offsetHeight;card.style.animation='fadeIn 0.3s ease';
+}
+function pilihJawaban(idx,el){
+  const soal=soalAcak[currentIndex];
+  jawaban[soal.id]=idx;
+  document.querySelectorAll('.opsi-item').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+  updateNavGrid();updateProgress();playBeep(600,60);
+}
+function nextSoal(){if(currentIndex<soalAcak.length-1){currentIndex++;renderSoal();playBeep(500,50);}}
+function prevSoal(){if(currentIndex>0){currentIndex--;renderSoal();playBeep(400,50);}}
+function goToSoal(idx){currentIndex=idx;renderSoal();closeMobileNav();}
+function toggleRagu(){
+  const soal=soalAcak[currentIndex];
+  if(flagged.has(soal.id))flagged.delete(soal.id);else flagged.add(soal.id);
+  renderSoal();
+}
+function updateProgress(){
+  const ans=Object.keys(jawaban).length,pct=Math.round((ans/soalAcak.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=ans+'/'+soalAcak.length;
+  document.getElementById('countAnswered').textContent=ans;
+  document.getElementById('countFlagged').textContent=flagged.size;
+  document.getElementById('countUnanswered').textContent=soalAcak.length-ans;
+}
+function renderNavGrid(){
+  const g=document.getElementById('navGrid'),gm=document.getElementById('navGridMobile');
+  let h='';
+  soalAcak.forEach((_,i)=>{h+=`<div class="nav-num" id="nav-${i}" onclick="goToSoal(${i})">${i+1}</div>`;});
+  g.innerHTML=h;gm.innerHTML=h;updateNavGrid();
+}
+function updateNavGrid(){
+  soalAcak.forEach((soal,idx)=>{
+    const el=document.getElementById('nav-'+idx);if(!el)return;
+    el.className='nav-num';
+    if(idx===currentIndex)el.classList.add('current');
+    if(flagged.has(soal.id))el.classList.add('flagged');
+    else if(jawaban[soal.id]!==undefined)el.classList.add('answered');
+  });
+}
+function startTimer(){
+  timerInterval=setInterval(()=>{
+    waktuSisa--;
+    const m=Math.floor(waktuSisa/60).toString().padStart(2,'0'),s=(waktuSisa%60).toString().padStart(2,'0');
+    const el=document.getElementById('timerDisplay');
+    el.textContent=m+':'+s;
+    if(waktuSisa<=300)el.classList.add('warning');
+    if(waktuSisa<=0){clearInterval(timerInterval);submitUjian();}
+  },1000);
+}
+function startClock(){
+  function u(){
+    const n=new Date();
+    document.getElementById('clockDisplay').textContent=n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0')+':'+n.getSeconds().toString().padStart(2,'0');
+  }u();clockInterval=setInterval(u,1000);
+}
+function startMotivasiRotation(){
+  let i=0;
+  setInterval(()=>{
+    i=(i+1)%motivasiList.length;
+    const el=document.getElementById('motivasiBar');
+    el.style.opacity='0';
+    setTimeout(()=>{
+      el.innerHTML=`<span class="ar">${motivasiList[i].ar}</span><span class="id">${motivasiList[i].id}</span>`;
+      el.style.opacity='1';
+    },400);
+  },7000);
+}
+function confirmSelesai(){
+  const ans=Object.keys(jawaban).length,un=soalAcak.length-ans;
+  let msg=`Kamu telah menjawab <b>${ans}</b> dari <b>${soalAcak.length}</b> soal.`;
+  if(un>0)msg+=`<br><br>⚠️ Masih ada <b>${un}</b> soal belum dijawab!`;
+  if(flagged.size>0)msg+=`<br>🚩 Ada <b>${flagged.size}</b> soal ragu-ragu.`;
+  document.getElementById('modalSelesaiText').innerHTML=msg;
+  document.getElementById('modalSelesai').classList.add('show');
+}
+function closeModal(){document.getElementById('modalSelesai').classList.remove('show');}
+
+/* SUBMIT */
+function submitUjian(){
+  clearInterval(timerInterval);clearInterval(clockInterval);closeModal();
+  let benar=0;
+  soalAcak.forEach(s=>{if(jawaban[s.id]===s.jawaban)benar++;});
+  const salah=soalAcak.length-benar,nilai=Math.round(benar*2.5),persen=Math.round((benar/soalAcak.length)*100);
+  let predikat,motivasiAr,motivasiId;
+  if(nilai>=90){predikat='🏆 مُمْتَاز — Sangat Baik';motivasiAr='أَحْسَنْتَ! أَنْتَ نَجْمٌ لَامِع!';motivasiId='Luar biasa! Kamu sangat cerdas dalam Bahasa Arab! Terus pertahankan!';}
+  else if(nilai>=75){predikat='⭐ جَيِّدٌ جِدًّا — Baik';motivasiAr='جَيِّدٌ! وَاصِلِ الاجْتِهَاد!';motivasiId='Bagus sekali! Terus belajar kosakata dan tata bahasa Arab!';}
+  else if(nilai>=60){predikat='😊 جَيِّد — Cukup';motivasiAr='حَسَن! لَكِنَّكَ تَسْتَطِيعُ أَكْثَرَ!';motivasiId='Lumayan! Perbanyak latihan membaca teks Arab ya!';}
+  else{predikat='📚 مَزِيدٌ مِنَ الجُهْدِ — Perlu Belajar Lagi';motivasiAr='لَا تَيْأَسْ! التَّعَلُّمُ يَحْتَاجُ وَقْتًا!';motivasiId='Jangan menyerah! Ulangi hafalan kosakata dan angka Arab!';}
+
+  document.getElementById('hasilNama').textContent=namaUser;
+  document.getElementById('hasilNilai').textContent=nilai;
+  document.getElementById('hasilPredikat').textContent=predikat;
+  document.getElementById('statBenar').textContent=benar;
+  document.getElementById('statSalah').textContent=salah;
+  document.getElementById('statPersen').textContent=persen+'%';
+  document.getElementById('motivasiHasil').innerHTML=`<span class="ar">${motivasiAr}</span>${motivasiId}`;
+  renderChart();renderPembahasan();saveRanking(namaUser,nilai);
+  showScreen('hasilScreen');window.scrollTo(0,0);
+  if(nilai>=75)setTimeout(launchConfetti,500);
+  try{document.exitFullscreen();}catch(e){}
+  playBeep(800,200);
+}
+function renderChart(){
+  const cats=['LOTS','MOTS','HOTS'],colors=['#43A047','#1565C0','#e53935'];
+  const cb={LOTS:0,MOTS:0,HOTS:0},ct={LOTS:0,MOTS:0,HOTS:0};
+  soalAcak.forEach(s=>{ct[s.tingkat]++;if(jawaban[s.id]===s.jawaban)cb[s.tingkat]++;});
+  let h='';
+  cats.forEach((cat,i)=>{
+    const pct=ct[cat]>0?Math.round((cb[cat]/ct[cat])*100):0;
+    h+=`<div class="chart-col"><div style="font-size:0.76rem;font-weight:800;color:${colors[i]}">${pct}%</div>
+      <div class="chart-bar" style="height:${pct}%;background:${colors[i]}"></div>
+      <div class="chart-bl">${cat}<br>${cb[cat]}/${ct[cat]}</div></div>`;
+  });
+  document.getElementById('chartBars').innerHTML=h;
+}
+function renderPembahasan(){
+  let h='';
+  soalAcak.forEach((soal,idx)=>{
+    const ua=jawaban[soal.id],ok=ua===soal.jawaban;
+    const uaTxt=ua!==undefined?soal.opsi[ua]:'(Tidak dijawab)';
+    const bTxt=soal.opsi[soal.jawaban];
+    h+=`<div class="pembahasan-item">
+      <div class="pb-num">Soal ${idx+1} — ${soal.tingkat} | ${soal.tema}</div>
+      <div class="pb-question">${soal.pertanyaan.replace(/<[^>]+>/g,' ').substring(0,100)}...</div>
+      <div class="pb-answers">
+        <span class="pb-ans ${ok?'pb-user-correct':'pb-user-wrong'}">${ok?'✅':'❌'} Jawabanmu: ${uaTxt}</span>
+        ${!ok?`<span class="pb-ans pb-correct">✅ Benar: ${bTxt}</span>`:''}
+      </div>
+      <div class="pb-explanation">${soal.pembahasan}</div>
+    </div>`;
+  });
+  document.getElementById('pembahasanList').innerHTML=h;
+}
+function saveRanking(nama,nilai){
+  let s=[];try{s=JSON.parse(localStorage.getItem('cbt_arab_plosobuden')||'[]');}catch(e){}
+  s.push({nama,nilai,waktu:new Date().toLocaleString('id-ID')});
+  s.sort((a,b)=>b.nilai-a.nilai);s=s.slice(0,10);
+  try{localStorage.setItem('cbt_arab_plosobuden',JSON.stringify(s));}catch(e){}
+  const pc=['gold','silver','bronze'];
+  let h='';
+  s.forEach((x,i)=>{
+    const me=x.nama===nama&&x.nilai===nilai;
+    h+=`<div class="rank-item${me?' rank-me':''}">
+      <div class="rank-pos${pc[i]?' '+pc[i]:''}>${i+1}</div>
+      <div class="rank-name">${x.nama}${me?' 👈':''}　</div>
+      <div class="rank-score">${x.nilai}</div>
+    </div>`;
+  });
+  document.getElementById('rankingList').innerHTML=h||'<div style="font-size:0.82rem;color:var(--text-secondary)">Belum ada data skor.</div>';
+}
+
+/* UI */
+function toggleDark(){isDark=!isDark;document.documentElement.setAttribute('data-theme',isDark?'dark':'');}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}
+function toggleMobileNav(){document.getElementById('mobileNavDrawer').classList.toggle('show');}
+function closeMobileNav(){document.getElementById('mobileNavDrawer').classList.remove('show');}
+
+/* AUDIO */
+function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function playBeep(freq=500,dur=80){
+  try{const ctx=getAudioCtx(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);o.frequency.value=freq;o.type='sine';
+    g.gain.setValueAtTime(0.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur/1000);
+    o.start();o.stop(ctx.currentTime+dur/1000);}catch(e){}
+}
+function toggleMusic(){
+  const btn=document.getElementById('musicBtn');
+  if(!musicOn){startBGMusic();btn.textContent='🎵';musicOn=true;}
+  else{stopBGMusic();btn.textContent='🔇';musicOn=false;}
+}
+function startBGMusic(){
+  // Nada-nada sederhana mirip nasyid
+  const notes=[261,294,330,349,392,440,494,523,494,440,392,349];let ni=0;
+  function pn(){
+    if(!musicOn)return;
+    try{const ctx=getAudioCtx(),o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);o.frequency.value=notes[ni%notes.length];
+      o.type='sine';g.gain.setValueAtTime(0.035,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.6);
+      o.start();o.stop(ctx.currentTime+0.7);ni++;}catch(e){}
+    musicTimer=setTimeout(pn,800);
+  }pn();
+}
+function stopBGMusic(){if(musicTimer)clearTimeout(musicTimer);musicOn=false;}
+
+/* CONFETTI */
+function launchConfetti(){
+  const wrap=document.getElementById('confettiWrap');wrap.innerHTML='';
+  const colors=['#1565C0','#FFB300','#43A047','#e53935','#9C27B0','#FF5722','#00BCD4','#4CAF50'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(6+Math.random()*10)+'px';el.style.height=(6+Math.random()*10)+'px';
+    el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    el.style.animationDuration=(2+Math.random()*3)+'s';
+    el.style.animationDelay=Math.random()*2+'s';
+    wrap.appendChild(el);
+  }
+  setTimeout(()=>{wrap.innerHTML='';},6000);
+}
+</script>
+</body>
+</html>
